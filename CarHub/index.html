@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarHub.ge - Georgian Car Culture</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <nav class="navbar sticky">
+    <div class="logo" onclick="window.location.reload()">Car<span>Hub.ge</span></div>
+    <ul class="nav-links">
+      <li><a href="#browse">Browse</a></li>
+      <li><a href="#platforms">Platforms</a></li>
+      <li><a href="#about">About</a></li>
+      <li id="authButton"><a href="#" onclick="showAuthModal()">Log In</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>CAR<span>HUB.GE</span></h1>
+      <p>Georgian Car Culture Platform - Built for Tuners & Custom Builds</p>
+      <div class="hero-buttons">
+        <button onclick="scrollToSection('browse')">Browse Builds</button>
+        <button id="listCarButton" onclick="checkAuthAndList()">List Your Car</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="browse" class="browse-section">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search builds, chassis codes, engine codes..." />
+    </div>
+    <h2>Discover <span>Performance Builds</span></h2>
+    <p>Serious builds from real tuners.</p>
+    <div id="carGrid" class="car-grid"></div>
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+      <div class="spinner"></div>
+      <p>Loading builds...</p>
+    </div>
+  </section>
+
+  <!-- Platforms Section -->
+  <section id="platforms" class="platforms-section">
+    <h2>Follow Us on <span>Social Platforms</span></h2>
+    <div class="platforms-grid">
+      <a href="https://www.instagram.com/" target="_blank" class="platform-card">
+        <div class="platform-icon">📷</div>
+        <h3>Instagram</h3>
+        <p>Daily builds & car culture</p>
+      </a>
+      <a href="https://www.facebook.com/" target="_blank" class="platform-card">
+        <div class="platform-icon">👥</div>
+        <h3>Facebook</h3>
+        <p>Community discussions</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="about-content">
+      <h2>What Makes Us <span>Different?</span></h2>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚘</div>
+          <h3>Smart Search Engine</h3>
+          <p>Our system understands chassis codes, engine codes, nicknames, body styles, trim levels, and even fuzzy Georgian/Russian slang.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🛠️</div>
+          <h3>Built for Tuners & Custom Builds</h3>
+          <p>Unlike generic car websites, CarHub.ge is built around modified, unique, or performance-focused vehicles. If it's custom — it belongs here.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Powerful Filters</h3>
+          <p>You can filter by make, model, year, engine, transmission, drive, body type, and more. We know that a "328i" might exist in both an E36 and E90 — and we'll show you both.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Georgian-First Experience</h3>
+          <p>We support full Georgian language, but also recognize car culture as it exists in Georgia: your terms, your slang, your market.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Secure & Verified Listings</h3>
+          <p>Only verified users can post listings. That means no spam — just real builds from real people.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Whether You're:</h3>
+          <p>A JDM lover searching for a clean Silvia, a Benz guy looking for W140 AMG, or a BMW-head trying to sell your turbo E30… CarHub.ge was made for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authentication Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="hideAuthModal()">&times;</span>
+      
+      <!-- Login Form -->
+      <div id="loginForm" class="auth-form">
+        <h2>Log In</h2>
+        <form onsubmit="handleLogin(event)">
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <button type="submit">Log In</button>
+        </form>
+        <p>Don't have an account? <a href="#" onclick="showRegisterForm()">Sign Up</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerForm" class="auth-form" style="display: none;">
+        <h2>Sign Up</h2>
+        <form onsubmit="handleRegister(event)">
+          <input type="text" id="regName" placeholder="Full Name" required />
+          <input type="email" id="regEmail" placeholder="Email" required />
+          <input type="password" id="regPassword" placeholder="Password (min 6 characters)" required minlength="6" />
+          <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required />
+          <button type="submit">Sign Up</button>
+        </form>
+        <p>Already have an account? <a href="#" onclick="showLoginForm()">Log In</a></p>
+      </div>
+
+      <!-- Email Verification Notice -->
+      <div id="verificationNotice" class="auth-form" style="display: none;">
+        <h2>Check Your Email</h2>
+        <p>We've sent you a verification email. Please click the link in your email to verify your account.</p>
+        <p>After verification, you can log in and start listing your cars!</p>
+        <button onclick="showLoginForm()">Back to Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div id="successMessage" class="success-message">
+    <p id="successText"></p>
+  </div>
+
+  <!-- Car Detail Modal -->
+  <div id="carDetailModal" class="modal">
+    <div class="modal-content large">
+      <span class="close" onclick="hideCarDetailModal()">&times;</span>
+      <div id="carDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Supabase CDN -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  
+  <!--SCRIPTS-->
+  <script src="./supabase-config.js"></script>
+  <script src="./script.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>
